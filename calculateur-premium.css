@@ -90,3 +90,12 @@
 .hero-trust-item{color:#1f2622!important;opacity:1!important;font-weight:600!important}
 .hero-trust-item span{color:#1f2622!important;opacity:1!important}
 .hero-trust-check{background:#203b32!important;color:#f5f2ea!important;border:0!important;opacity:1!important}
+
+/* Étape 10 : remise fédérale, plusieurs questions sur une même étape */
+#calcSection .fed-q{margin-top:22px;padding-top:18px;border-top:1px solid var(--cf-hair)}
+#calcSection .fed-q:first-of-type{border-top:0}
+#calcSection .fed-q[hidden]{display:none!important}
+#calcSection .fed-qt{font:700 16px/1.35 Arial,Helvetica,sans-serif;color:var(--cf-ink);margin:0 0 6px}
+#calcSection .fed-help{font-size:13px!important;margin:0 0 12px!important}
+#calcSection .fed-seuil{color:var(--cf-green2)!important;font-weight:700}
+.fed-alerte{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff4e5;color:#6b4a12;font-size:12.5px;line-height:1.45}

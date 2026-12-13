@@ -24,7 +24,11 @@
     conso: { low: 'gaugeL', medium: 'gaugeM', high: 'gauge', unknown: 'help' },
     type_tp: { centrale: 'central', multizone: 'multi', murale: 'wall', conseiller: 'help' },
     amperage: { '200': 'bolt', '150': 'bolt', '125': 'bolt', '100': 'bolt', unknown: 'help' },
-    horizon: { asap: 'clock', '1_3_mois': 'cal', '3_6_mois': 'cal', info: 'search' }
+    horizon: { asap: 'clock', '1_3_mois': 'cal', '3_6_mois': 'cal', info: 'search' },
+    fedMaison: { oui: 'house', non: 'wall', nsp: 'help' },
+    fedMenage: { '1': 'person', '2': 'person', '3': 'person', '4': 'person', '5': 'person' },
+    fedRevenu: { sous: 'gaugeL', dessus: 'gauge', nsp: 'help' },
+    fedDeja: { non: 'cal', oui: 'search', nsp: 'help' }
   };
   function icons() {
     document.querySelectorAll('.option[data-field]').forEach(function (o) {

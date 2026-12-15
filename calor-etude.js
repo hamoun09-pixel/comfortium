@@ -2,7 +2,7 @@
    Parcours guidé, une question par écran, tuiles à toucher : maison → bâtiment → système → énergie → (mazout) →
    électricité → consommation → projet → coordonnées → code → résultat et rapport PDF.
    Calcul déterministe (sans IA) : estimation centrale ±15 %, travaux connexes déduits des réponses.
-   L'investissement n'est pas chiffré tant que la grille de prix privée n'est pas branchée.
+   Aucun prix n'est affiché publiquement : l'investissement est établi à la visite.
    Le rapport et l'envoi du prospect à HubSpot ne sont débloqués qu'après la vérification du code. */
 (function () {
   'use strict';
@@ -70,7 +70,7 @@
       live: 'ÉCONOMIE ESTIMÉE', liveChoose: 'Choisissez une solution', tagBills: 'vos factures', tagEst: 'se précise', perYear: ' / an',
       done: 'Votre étude est prête', ecoTitle: function (v) { return 'Économie estimée de ' + v + ' par année'; }, range: function (a, b) { return 'Fourchette réaliste : ' + a + ' à ' + b + ' par année.'; },
       baseBills: 'Calculée avec vos factures.', baseHouse: 'Estimée à partir de votre maison : vos factures la rendraient plus précise.',
-      curCost: 'Chauffage actuel', newCost: function (n) { return 'Avec ' + n; }, subv: 'Subventions possibles', invest: 'Investissement', investV: 'Selon votre soumission', lvRow: 'LogisVert estimé',
+      curCost: 'Chauffage actuel', newCost: function (n) { return 'Avec ' + n; }, subv: 'Subventions possibles', invest: 'Investissement', investV: 'Établi à la visite, sans engagement', lvRow: 'LogisVert estimé', net: 'Après LogisVert' , netLaval: 'Après LogisVert et aide de Laval', netLavalSeul: 'Après l’aide de Laval', payback: 'Retour sur l’investissement', years: function (n) { return '≈ ' + n + (parseFloat(String(n).replace(',', '.')) < 2 ? ' an' : ' ans'); }, fromP: function (m) { return 'À partir de ' + m + ' avant taxes'; }, rangeP: function (a, b) { return a + ' à ' + b; }, entreeP: function (m) { return 'Entrée électrique 200 A en sus si requise (≈ ' + m + ')'; }, aideRow: 'Subventions estimées (hors fédéral)', investNote: 'Fourchette indicative, installation comprise, avant taxes. Le prix exact est confirmé à la visite. La remise fédérale (jusqu’à 10 000 $) n’est pas déduite : son cumul avec LogisVert reste à confirmer.',
       noSaving: 'Pas d’économie d’énergie notable avec cette solution : le remplacement se justifie surtout par l’âge de l’appareil ou le confort.',
       notComputed: 'Pour le gaz, le propane ou le bois, les économies sont évaluées lors de la visite.',
       works: 'Travaux à prévoir d’après vos réponses', disclaimer: 'Estimation non contractuelle. Le prix final est établi par une soumission après la visite.',
@@ -118,7 +118,7 @@
       live: 'ESTIMATED SAVINGS', liveChoose: 'Choose a solution', tagBills: 'your bills', tagEst: 'getting sharper', perYear: ' / yr',
       done: 'Your study is ready', ecoTitle: function (v) { return 'Estimated savings of ' + v + ' per year'; }, range: function (a, b) { return 'Realistic range: ' + a + ' to ' + b + ' per year.'; },
       baseBills: 'Calculated from your bills.', baseHouse: 'Estimated from your house: your bills would make it more precise.',
-      curCost: 'Current heating', newCost: function (n) { return 'With ' + n; }, subv: 'Possible rebates', invest: 'Investment', investV: 'Per your quote', lvRow: 'Estimated LogisVert',
+      curCost: 'Current heating', newCost: function (n) { return 'With ' + n; }, subv: 'Possible rebates', invest: 'Investment', investV: 'Set at the visit, no obligation', lvRow: 'Estimated LogisVert', net: 'After LogisVert', netLaval: 'After LogisVert and Laval aid', netLavalSeul: 'After Laval aid', payback: 'Payback', years: function (n) { return '≈ ' + n + (parseFloat(n) === 1 ? ' year' : ' years'); }, fromP: function (m) { return 'From ' + m + ' before tax'; }, rangeP: function (a, b) { return a + ' to ' + b; }, entreeP: function (m) { return '200 A electrical service extra if required (≈ ' + m + ')'; }, aideRow: 'Estimated rebates (excl. federal)', investNote: 'Indicative range, installation included, before tax. The exact price is confirmed at the visit. The federal rebate (up to $10,000) is not deducted: stacking with LogisVert is still to be confirmed.',
       noSaving: 'No notable energy savings with this solution: replacement is mainly justified by the unit’s age or comfort.',
       notComputed: 'For gas, propane or wood, savings are assessed during the visit.',
       works: 'Work to plan for, based on your answers', disclaimer: 'Non-binding estimate. The final price is set by a quote after the visit.',
@@ -163,7 +163,8 @@
   }
   function btuOf(v) { return parseInt(String(v).replace(/\D/g, ''), 10) || 0; }
   function fourchetteLV(btu) {
-    var v = (catalogue || []).filter(function (r) { return btuOf(r.btu) === btu; }).map(function (r) { return r.base; }).sort(function (a, b) { return a - b; });
+    var pick = function (tol) { return (catalogue || []).filter(function (r) { return Math.abs(btuOf(r.btu) - btu) <= tol && r.base > 0; }).map(function (r) { return r.base; }).sort(function (a, b) { return a - b; }); };
+    var v = pick(0); if (v.length < 10) v = pick(3000); if (v.length < 10) v = pick(6000);
     if (v.length < 10) return null;
     return { min: v[Math.floor(v.length * 0.1)], max: v[Math.floor(v.length * 0.9)] };
   }

@@ -9,11 +9,15 @@
 .px-card:focus-visible{outline:2px solid #aa9273;outline-offset:2px}
 .px-name{font:700 14px/1.3 Arial,Helvetica,sans-serif}
 .px-from{font:600 11px Arial,Helvetica,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#66706a}
-.px-price{font:normal 26px/1.1 Georgia,"Times New Roman",serif;color:#203b32}
+.px-subs{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+.px-sub{display:inline-flex;align-items:center;gap:6px;font:700 13.5px/1.3 Arial,Helvetica,sans-serif;color:#203b32}
+.px-sub::before{content:"";width:8px;height:8px;border-radius:50%;background:#aa9273;flex:0 0 8px}
+.px-range{font:600 14px/1.3 Arial,Helvetica,sans-serif;color:#1f2622}
+.px-card .px-from{margin-top:auto}
 .px-desc{font:12.5px/1.45 Arial,Helvetica,sans-serif;color:#66706a}
 .px-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 .px-foot p{margin:0;font:12.5px/1.5 Arial,Helvetica,sans-serif;color:#66706a;max-width:640px}
 .px-cta{display:inline-block;background:#203b32;color:#f5f2ea!important;border:1px solid #aa9273;border-radius:12px;padding:12px 18px;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none}
 .px-cta:hover{background:#2a4a3e}
-@media (max-width:640px){.px-band{margin:22px 14px 0;padding:22px 16px 18px}.px-band::before{inset:5px}.px-grid{grid-template-columns:1fr 1fr}.px-price{font-size:22px}}
+@media (max-width:640px){.px-band{margin:22px 14px 0;padding:22px 16px 18px}.px-band::before{inset:5px}.px-grid{grid-template-columns:1fr}}
 @media (max-width:380px){.px-grid{grid-template-columns:1fr}}

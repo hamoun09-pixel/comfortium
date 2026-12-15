@@ -186,7 +186,7 @@
     var tp = { centrale: 'centrale', multizone: 'multizone', murale: 'murale', conseiller: 'conseil' }[ctx.type_tp]; if (tp) a.solution = tp;
     var am = ctx.amperage; a.entree = am === '200' ? '200' : (am === '100' || am === '125' || am === '150') ? '100' : am === 'unknown' ? 'nsp' : '';
     a.echeance = { asap: 'urgent', '1_3_mois': '3mois', '3_6_mois': '6mois', urgent: 'urgent', info: 'info' }[ctx.horizon] || '';
-    a.model = ctx.model || null; a.lv = ctx.lv || null;
+    a.model = ctx.model || null; a.lv = ctx.lv || null; a.fed = ctx.fed || null;
     return a;
   }
   function steps() {
@@ -247,6 +247,19 @@
     out.laval = maz && cp.indexOf('H7') === 0 && a.prop !== 'commerce' ? (H.lavalMazout[a.prop] || 1400) : 0;
     return out;
   }
+  // Remise fédérale : palier venant du calculateur (jamais le revenu), sinon règle générale.
+  function fedTexte(a, en) {
+    var f = a && a.fed, p = f && f.palier;
+    var base = en ? 'National heat pump rebate (Government of Canada): ' : 'Remise fédérale pour thermopompes (programme national) : ';
+    var montant = p === '2000' ? (en ? 'estimated $2,000 for your household. ' : 'environ 2 000 $ pour votre ménage. ')
+      : p === 'jusqu_10000' ? (en ? 'up to $10,000 for your household, depending on income and cost. ' : 'jusqu’à 10 000 $ pour votre ménage, selon le revenu et le coût. ')
+      : p === 'non_admissible' ? (en ? 'not eligible, a federal heat pump rebate was already received at this address. ' : 'non admissible, une aide fédérale pour une thermopompe a déjà été reçue à cette adresse. ')
+      : (en ? '$2,000, or up to $10,000 for households below the median income. ' : '2 000 $, ou jusqu’à 10 000 $ pour les ménages sous le revenu médian. ');
+    var regles = en ? 'Installations done since November 1, 2026 are eligible; apply with your receipts, within 6 months, through a portal planned for early 2027. The heat pump must be on the official list and heat the whole home. Stacking with LogisVert to be confirmed.'
+      : 'Les installations faites depuis le 1er novembre 2026 sont admissibles ; la demande se fait avec les reçus, dans les 6 mois, sur un portail prévu au début de 2027. La thermopompe doit figurer sur la liste officielle et chauffer toute la maison. Cumul avec LogisVert à confirmer.';
+    return base + montant + regles;
+  }
+
   function subvList(r, a, lg) {
     var en = lg === 'en', l = [];
     if (r && r.lv) l.push('LogisVert');
@@ -496,7 +509,7 @@
       conversion_stage: 'estimate_completed', contact_method_preference: 'phone',
       hvac_system_type: systeme[a.energie] || '', property_type: propriete[a.prop] || '', request_type: projet[a.solution] || '',
       subsidy_eligible: (S.result && (S.result.lv || S.result.laval)) ? 'true' : 'false',
-      notes_hvac: 'Code postal : ' + String(a.cp || '').toUpperCase() + ' · ' + resume()
+      notes_hvac: 'Code postal : ' + String(a.cp || '').toUpperCase() + ' · ' + resume() + (a.fed && a.fed.palier ? ' · Remise fédérale estimée : ' + ({ '2000': '2 000 $', jusqu_10000: 'jusqu’à 10 000 $', '2000_a_10000': '2 000 à 10 000 $', non_admissible: 'non admissible' }[a.fed.palier] || a.fed.palier) + (a.fed.statut === 'risque' ? ' (à vérifier)' : '') : '')
     };
     fetch('/.netlify/functions/hubspot-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .catch(function (e) { console.error('HubSpot', e); });
@@ -612,7 +625,7 @@
       y += 17;
     }
     if (r.laval) puce(en ? 'City of Laval, oil heating replacement (by-law L-12494): up to ' + M$(r.laval) + ' depending on the building, with tank removal. Work completed by December 31, 2026, application by January 31, 2027.' : 'Ville de Laval, remplacement du chauffage au mazout (règlement L-12494) : jusqu’à ' + M$(r.laval) + ' selon le bâtiment, avec le retrait du réservoir. Travaux terminés au plus tard le 31 décembre 2026, demande au plus tard le 31 janvier 2027.');
-    if (subvList(r, a, lg).join('').indexOf('2027') >= 0) puce(en ? 'Federal heat pump rebate program announced October 8, 2026: up to $10,000 for households below the median income and $2,000 for others, according to the announcement. Online portal planned for January 2027, approval in 24 hours, no energy assessment, stackable with LogisVert. Detailed rules to be published.' : 'Programme fédéral de remises pour les thermopompes, annoncé le 8 octobre 2026 : selon l’annonce, jusqu’à 10 000 $ pour les ménages sous le revenu médian et 2 000 $ pour les autres. Portail en ligne prévu en janvier 2027, approbation en 24 h, aucune évaluation énergétique, cumulable avec LogisVert. Règles détaillées à publier.');
+    if (subvList(r, a, lg).join('').indexOf('2027') >= 0) puce(fedTexte(a, en));
     if (a.prop === 'commerce') puce(en ? 'Hydro-Québec Solutions efficaces program for businesses: financial assistance assessed for your building during the visit.' : 'Programme Solutions efficaces d’Hydro-Québec pour les entreprises : aide financière évaluée pour votre bâtiment lors de la visite.');
     if (!r.lv && !r.laval && a.prop !== 'commerce' && subvList(r, a, lg).length === 0) para(en ? 'The solution chosen does not qualify for heat pump rebates. We will review other options with you during the visit.' : 'La solution choisie n’est pas admissible aux subventions pour thermopompes. Nous verrons les autres options avec vous lors de la visite.', 9.3, GRIS);
     y += 3;

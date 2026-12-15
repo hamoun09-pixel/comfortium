@@ -356,6 +356,7 @@ body.embed-calculator{overflow-x:hidden}
 .cv26-panel{max-width:980px;margin:30px auto;padding:28px;background:#fff;border:1px solid #dce7e0;border-radius:18px;box-shadow:0 8px 28px #173b2410;color:#183a2b}.cv26-panel h2{font-size:clamp(22px,3vw,31px);margin:0 0 12px}.cv26-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cv26-field{display:flex;flex-direction:column;gap:6px}.cv26-field label{font-weight:650;font-size:14px}.cv26-field select,.cv26-field input{width:100%;padding:12px;border:1px solid #b9cfc2;border-radius:8px;background:white;color:#173b2b}.cv26-help{font-size:13px;color:#596b61;line-height:1.5}.cv26-details{background:#eff7f1;border-radius:12px;padding:18px;margin-top:18px}.cv26-panel button{padding:13px 20px;background:#176b42;border:0;color:white;border-radius:9px;font-weight:700;cursor:pointer}.cv26-panel button:disabled{opacity:.45;cursor:not-allowed}.cv26-hidden{display:none!important}.cv26-error{color:#9b2929;font-size:13px}.cv26-strong{font-size:24px;color:#14623d;font-weight:750}@media(max-width:650px){.cv26-grid{grid-template-columns:1fr}.cv26-panel{margin:15px;padding:18px}}
 </style><style>.installer-bar{background:#1a2c26;color:#f5f2ea;text-align:center;font:600 12.5px/1.4 Arial,sans-serif;letter-spacing:.03em;padding:8px 16px}.installer-bar strong{color:#e3c58f;font-weight:700;text-transform:uppercase;letter-spacing:.06em}body.embed-calculator .installer-bar,body.embed-calculator .hero-nav,body.embed-calculator .footer,body.embed-calculator .footer-premium{display:none!important}html:has(body.embed-calculator),body.embed-calculator{min-height:0!important}body.embed-calculator .calc-section,body.embed-calculator .result-section{min-height:0!important}</style>
 <script src="consent.js" defer></script>
+<script src="mobile-ux.js" defer></script>
 <link rel="stylesheet" href="calculateur-premium.css"/>
 </head>
 <body><header class="premium-header"><div class="utility-bar"><div class="utility-inner"><div class="utility-item"><span class="utility-symbol">⌖</span><span><strong>Montréal · Laval · Rive-Sud · Rive-Nord</strong><small><span data-v22-en="Areas we serve" data-v22-fr="Nos secteurs desservis">Nos secteurs desservis</span></small></span></div><a class="utility-item" href="index.html#subventions"><span class="utility-symbol">◇</span><span><strong><span data-v22-en="Rebate calculator" data-v22-fr="Calculateur de subventions">Calculateur de subventions</span></strong><small><span data-v22-en="Explore available programs" data-v22-fr="Explorez les programmes">Explorez les programmes</span></small></span></a><a class="utility-item utility-guarantees" href="index.html#subventions"><span class="utility-symbol">✧</span><span><strong><span data-v22-en="Warranties and protections" data-v22-fr="Garanties et protections">Garanties et protections</span></strong><small><span data-v22-en="Information about your rights" data-v22-fr="Informations sur vos droits">Informations sur vos droits</span></small></span></a><a class="utility-item utility-contact" href="index.html#soumission"><span class="utility-symbol">✉</span><span><strong><span data-v22-en="Contact us" data-v22-fr="Nous joindre">Nous joindre</span></strong><small><span data-v22-en="Request a quote" data-v22-fr="Demander une soumission">Demander une soumission</span></small></span></a></div></div><nav class="nav premium-nav"><a aria-label="Comfortium, accueil" class="premium-brand" href="index.html#accueil"><img alt="Comfortium — Chauffage, climatisation, confort" src="logo_comfortium_orange_bleu.png"/></a><div class="navlinks"><a href="index.html#accueil"><span data-v22-en="Home" data-v22-fr="Accueil">Accueil</span></a><a href="index.html#solutions"><span data-v22-en="Our solutions" data-v22-fr="Nos solutions">Nos solutions</span></a><a href="index.html#realisations"><span data-v22-en="Projects" data-v22-fr="Réalisations">Réalisations</span></a><a href="index.html#subventions"><span data-v22-en="Rebates" data-v22-fr="Subventions">Subventions</span></a><a href="index.html#approche"><span data-v22-en="Our approach" data-v22-fr="Notre approche">Notre approche</span></a></div><a class="btn premium-cta" href="index.html#soumission"><span data-v22-en="Get a quote" data-v22-fr="Obtenir une soumission">Obtenir une soumission</span><span aria-hidden="true">→</span></a><div class="v22-locale-switch"><button data-v22-lang="fr" type="button">FR</button><span aria-hidden="true"> | </span><button data-v22-lang="en" type="button">EN</button></div></nav></header>
@@ -384,11 +385,11 @@ body.embed-calculator{overflow-x:hidden}
 <div class="hero-badge">
 <span class="hero-badge-dot"></span><span data-v22-en="Free calculator · No obligation" data-v22-fr="Calculateur gratuit · Sans engagement">Calculateur gratuit · Sans engagement</span></div>
 <h1><span data-v22-en="How much could you receive in" data-v22-fr="Combien vous pouvez obtenir">Combien vous pouvez obtenir</span><br/><span data-v22-fr="en " data-v22-en="">en </span><em><span data-v22-en="heat pump rebates?" data-v22-fr="subventions thermopompe ?">subventions thermopompe ?</span></em></h1>
-<p class="hero-sub" data-v22-fr="Choisissez votre thermopompe dans le catalogue, puis répondez à quelques questions. Vous obtenez le montant LogisVert exact de votre modèle selon la grille d’Hydro-Québec. Pour vos économies, faites ensuite l’étude de consommation avec CALOR." data-v22-en="Choose your heat pump from the catalogue, then answer a few questions. You get the exact LogisVert amount for your model based on Hydro-Québec’s grid. For your savings, then do the energy use study with CALOR.">Choisissez votre thermopompe dans le catalogue, puis répondez à quelques questions. Vous obtenez le montant LogisVert exact de votre modèle selon la grille d’Hydro-Québec. Pour vos économies, faites ensuite l’étude de consommation avec CALOR.</p>
+<p class="hero-sub" data-v22-fr="Choisissez votre thermopompe dans le catalogue, puis répondez à quelques questions. Vous obtenez le montant LogisVert de votre modèle selon la grille d’Hydro-Québec, et une estimation de la remise fédérale. Le prix de votre projet est confirmé à la visite. Pour vos économies, faites ensuite l’étude de consommation avec CALOR." data-v22-en="Choose your heat pump from the catalogue, then answer a few questions. You get the LogisVert amount for your model based on Hydro-Québec’s grid, plus an estimate of the federal rebate. Your project price is confirmed at the visit. For your savings, then do the energy use study with CALOR.">Choisissez votre thermopompe dans le catalogue, puis répondez à quelques questions. Vous obtenez le montant LogisVert de votre modèle selon la grille d’Hydro-Québec, et une estimation de la remise fédérale. Le prix de votre projet est confirmé à la visite. Pour vos économies, faites ensuite l’étude de consommation avec CALOR.</p>
 <div class="hero-trust">
 <div class="hero-trust-item"><div class="hero-trust-check">✓</div><span data-v22-en="100% free" data-v22-fr="100% gratuit">100% gratuit</span></div>
 <div class="hero-trust-item"><div class="hero-trust-check">✓</div><span data-v22-en="3 minutes" data-v22-fr="3 minutes">3 minutes</span></div>
-<div class="hero-trust-item"><div class="hero-trust-check">✓</div><span data-v22-en="Exact amount for your model" data-v22-fr="Montant exact de votre modèle">Montant exact de votre modèle</span></div>
+<div class="hero-trust-item"><div class="hero-trust-check">✓</div><span data-v22-en="Amount based on your model" data-v22-fr="Montant selon votre modèle">Montant selon votre modèle</span></div>
 <div class="hero-trust-item"><div class="hero-trust-check">✓</div><span data-v22-en="Human support within 24–48 hours" data-v22-fr="Support humain 24-48h">Support humain 24-48h</span></div>
 </div>
 </div>
@@ -409,9 +410,9 @@ body.embed-calculator{overflow-x:hidden}
 <section class="cv26-panel cvp" id="cv26Lookup" aria-label="Recherche de thermopompe">
 <div class="cvp-head"><p class="cvp-eyebrow"><span data-v22-fr="Étape facultative" data-v22-en="Optional step">Étape facultative</span></p>
 <h2 data-v22-fr="Vous connaissez déjà votre modèle ?" data-v22-en="Do you already know your model?">Vous connaissez déjà votre modèle ?</h2>
-<p class="cvp-lead"><span data-v22-fr="Choisissez-le pour obtenir le montant LogisVert exact. Sinon, passez directement aux questions : vous aurez une estimation selon la puissance." data-v22-en="Select it to get the exact LogisVert amount. Otherwise, go straight to the questions: you will get an estimate based on capacity.">Choisissez-le pour obtenir le montant LogisVert exact. Sinon, passez directement aux questions : vous aurez une estimation selon la puissance.</span></p></div>
+<p class="cvp-lead"><span data-v22-fr="Choisissez-le pour obtenir le montant LogisVert de votre modèle. Sinon, passez directement aux questions : vous aurez une estimation selon la puissance." data-v22-en="Select it to get the LogisVert amount for your model. Otherwise, go straight to the questions: you will get an estimate based on capacity.">Choisissez-le pour obtenir le montant LogisVert de votre modèle. Sinon, passez directement aux questions : vous aurez une estimation selon la puissance.</span></p></div>
 <div class="cvp-choices" role="group">
-<button type="button" class="cvp-choice" id="cvpYes" aria-expanded="false" aria-controls="cvpSearch"><span class="cvp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span><span class="cvp-txt"><strong><span data-v22-fr="Oui, je cherche mon modèle" data-v22-en="Yes, find my model">Oui, je cherche mon modèle</span></strong><small><span data-v22-fr="Montant exact selon la grille d’Hydro-Québec" data-v22-en="Exact amount from Hydro-Québec’s grid">Montant exact selon la grille d’Hydro-Québec</span></small></span></button>
+<button type="button" class="cvp-choice" id="cvpYes" aria-expanded="false" aria-controls="cvpSearch"><span class="cvp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span><span class="cvp-txt"><strong><span data-v22-fr="Oui, je cherche mon modèle" data-v22-en="Yes, find my model">Oui, je cherche mon modèle</span></strong><small><span data-v22-fr="Montant selon la grille d’Hydro-Québec" data-v22-en="Amount from Hydro-Québec’s grid">Montant selon la grille d’Hydro-Québec</span></small></span></button>
 <button type="button" class="cvp-choice" id="cvpNo"><span class="cvp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="cvp-txt"><strong><span data-v22-fr="Non, aller aux questions" data-v22-en="No, go to the questions">Non, aller aux questions</span></strong><small><span data-v22-fr="3 minutes, sans numéro de modèle" data-v22-en="3 minutes, no model number needed">3 minutes, sans numéro de modèle</span></small></span></button>
 </div>
 <div class="cvp-search cv26-hidden" id="cvpSearch">
@@ -429,7 +430,7 @@ body.embed-calculator{overflow-x:hidden}
 <div class="calc-inner">
 <!-- ÉTAPE 1 : STATUT -->
 <div class="step active" data-step="1">
-<div class="step-number"><span data-v22-en="Step 1 of 9" data-v22-fr="Étape 1 sur 9">Étape 1 sur 9</span></div>
+<div class="step-number"><span data-v22-en="Step 1 of 10" data-v22-fr="Étape 1 sur 10">Étape 1 sur 10</span></div>
 <h2 class="step-question"><span data-v22-en="You are..." data-v22-fr="Vous êtes...">Vous êtes...</span></h2>
 <p class="step-help"><span data-v22-en="Rebate eligibility depends on your ownership status. Tell us about your situation." data-v22-fr="Les subventions sont réservées aux propriétaires. Précisons votre situation.">Les subventions sont réservées aux propriétaires. Précisons votre situation.</span></p>
 <div class="options">
@@ -465,7 +466,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 2 : CODE POSTAL -->
 <div class="step" data-step="2">
-<div class="step-number">Étape 2 sur 9</div>
+<div class="step-number">Étape 2 sur 10</div>
 <h2 class="step-question"><span data-v22-en="Your postal code?" data-v22-fr="Votre code postal ?">Votre code postal ?</span></h2>
 <p class="step-help">Nous vérifions automatiquement votre zone de service et les programmes municipaux applicables (ex: Ville de Laval).</p>
 <div class="input-wrap">
@@ -476,7 +477,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 3 : CHAUFFAGE ACTUEL -->
 <div class="step" data-step="3">
-<div class="step-number">Étape 3 sur 9</div>
+<div class="step-number">Étape 3 sur 10</div>
 <h2 class="step-question"><span data-v22-en="Your current heating system?" data-v22-fr="Votre chauffage actuel ?">Votre chauffage actuel ?</span></h2>
 <p class="step-help">Ce choix impacte vos subventions possibles. Les aides disponibles doivent être confirmées selon votre situation et les règles en vigueur.</p>
 <div class="options">
@@ -526,7 +527,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 4 : TYPE PROPRIÉTÉ -->
 <div class="step" data-step="4">
-<div class="step-number">Étape 4 sur 9</div>
+<div class="step-number">Étape 4 sur 10</div>
 <h2 class="step-question"><span data-v22-en="Property type?" data-v22-fr="Type de propriété ?">Type de propriété ?</span></h2>
 <p class="step-help">Impact sur le dimensionnement de la thermopompe recommandée.</p>
 <div class="options cols-2">
@@ -558,7 +559,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 5 : SUPERFICIE -->
 <div class="step" data-step="5">
-<div class="step-number">Étape 5 sur 9</div>
+<div class="step-number">Étape 5 sur 10</div>
 <h2 class="step-question"><span data-v22-en="Area to heat?" data-v22-fr="Superficie à chauffer ?">Superficie à chauffer ?</span></h2>
 <p class="step-help">Approximation suffisante. Détermine la capacité BTU de la thermopompe.</p>
 <div class="options">
@@ -601,7 +602,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 6 : CONSOMMATION -->
 <div class="step" data-step="6">
-<div class="step-number">Étape 6 sur 9</div>
+<div class="step-number">Étape 6 sur 10</div>
 <h2 class="step-question"><span data-v22-en="Your current annual energy use?" data-v22-fr="Votre consommation annuelle actuelle ?">Votre consommation annuelle actuelle ?</span></h2>
 <p class="step-help">Permet de calculer vos vraies économies. Si vous ne savez pas, nous utilisons les moyennes québécoises.</p>
 <div class="step-info">
@@ -640,7 +641,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 7 : TYPE THERMOPOMPE -->
 <div class="step" data-step="7">
-<div class="step-number">Étape 7 sur 9</div>
+<div class="step-number">Étape 7 sur 10</div>
 <h2 class="step-question"><span data-v22-en="Preferred heat pump type?" data-v22-fr="Type de thermopompe souhaité ?">Type de thermopompe souhaité ?</span></h2>
 <p class="step-help">Les modèles « climat froid très haute efficacité » maximisent votre subvention LogisVert.</p>
 <div class="options">
@@ -676,7 +677,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 8 : ENTRÉE ÉLECTRIQUE -->
 <div class="step" data-step="8">
-<div class="step-number">Étape 8 sur 9</div>
+<div class="step-number">Étape 8 sur 10</div>
 <h2 class="step-question"><span data-v22-en="Your home’s electrical service?" data-v22-fr="Entrée électrique de votre maison ?">Entrée électrique de votre maison ?</span></h2>
 <p class="step-help">Pour une thermopompe centrale, 200A est généralement recommandé. Si vous avez 100A, une mise à niveau peut être nécessaire — nous l'incluons dans notre prix clé en main.</p>
 <div class="options cols-2">
@@ -719,7 +720,7 @@ body.embed-calculator{overflow-x:hidden}
 </div>
 <!-- ÉTAPE 9 : HORIZON -->
 <div class="step" data-step="9">
-<div class="step-number">Étape 9 sur 9 — Dernière étape</div>
+<div class="step-number">Étape 9 sur 10</div>
 <h2 class="step-question">Quand voulez-vous installer ?</h2>
 <p class="step-help">Les projets urgents sont priorisés dans notre calendrier.</p>
 <div class="options cols-2">
@@ -751,6 +752,123 @@ body.embed-calculator{overflow-x:hidden}
 <div class="option-desc">Je découvre les options</div>
 </div>
 </button>
+</div>
+</div>
+<div class="step" data-step="10">
+<div class="step-number"><span data-v22-fr="Étape 10 sur 10 — Dernière étape" data-v22-en="Step 10 of 10 — Last step">Étape 10 sur 10 — Dernière étape</span></div>
+<h2 class="step-question"><span data-v22-fr="Remise fédérale pour thermopompe" data-v22-en="Federal heat pump rebate">Remise fédérale pour thermopompe</span></h2>
+<p class="step-help"><span data-v22-fr="Quelques questions pour estimer la remise du programme national fédéral. On ne vous demande jamais votre revenu exact." data-v22-en="A few questions to estimate the federal national program rebate. We never ask for your exact income.">Quelques questions pour estimer la remise du programme national fédéral. On ne vous demande jamais votre revenu exact.</span></p>
+<div class="fed-q" id="fedQMaison" hidden>
+<h3 class="fed-qt"><span data-v22-fr="La thermopompe chauffera-t-elle toute la maison ?" data-v22-en="Will the heat pump heat the whole home?">La thermopompe chauffera-t-elle toute la maison ?</span></h3>
+<p class="step-help fed-help"><span data-v22-fr="Le programme fédéral exige une thermopompe qui chauffe toute la maison." data-v22-en="The federal program requires a heat pump that heats the whole home.">Le programme fédéral exige une thermopompe qui chauffe toute la maison.</span></p>
+<div class="options cols-2">
+<button class="option" type="button" data-field="fedMaison" data-value="oui">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Oui, toute la maison" data-v22-en="Yes, the whole home">Oui, toute la maison</span></div>
+<div class="option-desc"><span data-v22-fr="Plusieurs têtes ou système central" data-v22-en="Several heads or a central system">Plusieurs têtes ou système central</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedMaison" data-value="non">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Non, une pièce ou un étage" data-v22-en="No, one room or floor">Non, une pièce ou un étage</span></div>
+<div class="option-desc"><span data-v22-fr="Une seule tête murale, en appoint" data-v22-en="A single wall unit, as a supplement">Une seule tête murale, en appoint</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedMaison" data-value="nsp">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Je ne sais pas" data-v22-en="I’m not sure">Je ne sais pas</span></div>
+<div class="option-desc"><span data-v22-fr="On le vérifie à la visite" data-v22-en="We check it during the visit">On le vérifie à la visite</span></div>
+</div>
+</button>
+</div>
+</div>
+<div class="fed-q" id="fedQMenage">
+<h3 class="fed-qt"><span data-v22-fr="Combien de personnes vivent dans votre ménage ?" data-v22-en="How many people live in your household?">Combien de personnes vivent dans votre ménage ?</span></h3>
+<div class="options cols-2">
+<button class="option" type="button" data-field="fedMenage" data-value="1">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="1 personne" data-v22-en="1 person">1 personne</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedMenage" data-value="2">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="2 personnes" data-v22-en="2 persons">2 personnes</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedMenage" data-value="3">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="3 personnes" data-v22-en="3 persons">3 personnes</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedMenage" data-value="4">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="4 personnes" data-v22-en="4 persons">4 personnes</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedMenage" data-value="5">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="5 personnes ou plus" data-v22-en="5 people or more">5 personnes ou plus</span></div>
+</div>
+</button>
+</div>
+</div>
+<div class="fed-q" id="fedQRevenu">
+<h3 class="fed-qt"><span data-v22-fr="Revenu après impôt du ménage en 2025" data-v22-en="Household after-tax income in 2025">Revenu après impôt du ménage en 2025</span></h3>
+<p class="step-help fed-help"><span data-v22-fr="Revenu net moins l’impôt payé, conjoints additionnés, comparé au revenu médian du Québec pour la taille de votre ménage." data-v22-en="Net income minus tax paid, spouses combined, compared with Québec’s median income for your household size.">Revenu net moins l’impôt payé, conjoints additionnés, comparé au revenu médian du Québec pour la taille de votre ménage.</span></p>
+<div class="options cols-2">
+<button class="option" type="button" data-field="fedRevenu" data-value="sous">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Sous le seuil" data-v22-en="Below the threshold">Sous le seuil</span></div>
+<div class="option-desc fed-seuil" data-k="sous"></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedRevenu" data-value="dessus">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Au-dessus du seuil" data-v22-en="Above the threshold">Au-dessus du seuil</span></div>
+<div class="option-desc fed-seuil" data-k="dessus"></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedRevenu" data-value="nsp">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Je ne sais pas" data-v22-en="I’m not sure">Je ne sais pas</span></div>
+</div>
+</button>
+</div>
+</div>
+<div class="fed-q" id="fedQDeja">
+<h3 class="fed-qt"><span data-v22-fr="Avez-vous déjà reçu une aide fédérale pour une thermopompe à cette adresse ?" data-v22-en="Have you already received federal heat pump funding at this address?">Avez-vous déjà reçu une aide fédérale pour une thermopompe à cette adresse ?</span></h3>
+<div class="options cols-2">
+<button class="option" type="button" data-field="fedDeja" data-value="non">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Non" data-v22-en="No">Non</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedDeja" data-value="oui">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Oui" data-v22-en="Yes">Oui</span></div>
+<div class="option-desc"><span data-v22-fr="Une seule remise par ménage" data-v22-en="One rebate per household">Une seule remise par ménage</span></div>
+</div>
+</button>
+<button class="option" type="button" data-field="fedDeja" data-value="nsp">
+<span class="option-emoji">•</span>
+<div class="option-content">
+<div class="option-label"><span data-v22-fr="Je ne sais pas" data-v22-en="I’m not sure">Je ne sais pas</span></div>
+</div>
+</button>
+</div>
 </div>
 </div>
 <!-- NAVIGATION -->
@@ -914,7 +1032,7 @@ const CONFIG = {
 
 // ═══ ÉTAT GLOBAL ═══
 let currentStep = 1;
-const TOTAL_STEPS = 9;
+const TOTAL_STEPS = 10;
 const answers = {
   statut: null,
   codePostal: '',
@@ -926,6 +1044,7 @@ const answers = {
   type_tp: null,
   amperage: null,
   horizon: null,
+  fedMaison: null, fedMenage: null, fedRevenu: null, fedDeja: null,
   prenom: '',
   nom: '',
   email: '',
@@ -1008,7 +1127,8 @@ function validateCurrentStep() {
   else if (currentStep === 7) valid = !!answers.type_tp;
   else if (currentStep === 8) valid = !!answers.amperage;
   else if (currentStep === 9) valid = !!answers.horizon;
-  else if (currentStep === 10) {
+  else if (currentStep === 10) valid = fedValide();
+  else if (currentStep === 11) {
     valid = answers.prenom.length >= 2
       && answers.nom.length >= 2
       && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(answers.email)
@@ -1028,6 +1148,55 @@ function setNextButtonLabel(isLast) {
   span.setAttribute('data-v22-fr', fr);
   span.setAttribute('data-v22-en', en);
   span.textContent = document.documentElement.lang === 'en' ? en : fr;
+}
+
+// ═══ REMISE FÉDÉRALE (programme national de remise pour les thermopompes) ═══
+// Règles publiées par Environnement et Changement climatique Canada (consultées le 12 déc. 2026) :
+// 2 000 $ au-dessus du revenu médian ; jusqu'à 10 000 $ en dessous (selon le revenu et le coût, formule non publiée).
+// Seuils Québec : revenu après impôt 2025 du ménage. Propriétaire, thermopompe de la liste officielle (AHRI),
+// installée par un entrepreneur, qui chauffe toute la maison. Une remise par ménage. Installations depuis le 1er nov. 2026.
+const FED = {
+  seuils: { 1: 41228, 2: 82097, 3: 107865, 4: 134232, 5: 140225 },
+  base: 2000, max: 10000, debut: '1er novembre 2026', source: 'canada.ca, programme national de remise pour les thermopompes'
+};
+function fedBesoinMaison() { return answers.type_tp === 'murale' || answers.type_tp === 'conseiller'; }
+function fedValide() {
+  return !!(answers.fedMenage && answers.fedRevenu && answers.fedDeja && (!fedBesoinMaison() || answers.fedMaison));
+}
+function fedSeuilTexte() {
+  const en = document.documentElement.lang === 'en';
+  const v = FED.seuils[answers.fedMenage];
+  document.querySelectorAll('.fed-seuil').forEach(el => {
+    if (!v) { el.textContent = en ? 'Choose your household size first' : 'Choisissez d’abord la taille du ménage'; return; }
+    const m = new Intl.NumberFormat(en ? 'en-CA' : 'fr-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(v);
+    el.textContent = el.dataset.k === 'sous' ? (en ? 'Under ' + m + ' after tax' : 'Moins de ' + m + ' après impôt') : (en ? m + ' or more' : m + ' ou plus');
+  });
+}
+function fedPrepare() {
+  const q = document.getElementById('fedQMaison');
+  if (q) q.hidden = !fedBesoinMaison();
+  if (!fedBesoinMaison()) answers.fedMaison = (answers.type_tp ? 'oui' : null);
+  fedSeuilTexte();
+}
+document.querySelectorAll('.step[data-step="10"] .option').forEach(o => o.addEventListener('click', () => {
+  if (o.dataset.field === 'fedMenage') fedSeuilTexte();
+  validateCurrentStep();
+}));
+new MutationObserver(fedSeuilTexte).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+// Estimation : renvoie un palier, jamais un revenu.
+function calculFederal(sel) {
+  const f = { palier: null, min: 0, max: 0, statut: 'ok', alertes: [] };
+  if (answers.fedDeja === 'oui') { f.statut = 'deja'; f.palier = 'non_admissible'; return f; }
+  if (answers.fedRevenu === 'dessus') { f.palier = '2000'; f.min = f.max = FED.base; }
+  else if (answers.fedRevenu === 'sous') { f.palier = 'jusqu_10000'; f.min = FED.base; f.max = FED.max; }
+  else { f.palier = '2000_a_10000'; f.min = FED.base; f.max = FED.max; }
+  if (answers.fedDeja === 'nsp') f.alertes.push('Une seule remise fédérale par ménage : vérifiez qu’aucune aide fédérale pour une thermopompe n’a déjà été versée à cette adresse.');
+  if (fedBesoinMaison() && answers.fedMaison === 'non') { f.statut = 'risque'; f.alertes.push('Une thermopompe qui chauffe seulement une pièce ou un étage risque de ne pas être admissible : le programme exige qu’elle chauffe toute la maison. Une murale multizone ou une centrale règle ce point.'); }
+  else if (fedBesoinMaison() && answers.fedMaison === 'nsp') f.alertes.push('Le programme exige une thermopompe qui chauffe toute la maison. On le vérifie à la visite.');
+  if (sel && sel.cold && sel.cold !== 'Oui') { f.statut = 'risque'; f.alertes.push('Le modèle choisi n’est pas homologué climat froid : il risque de ne pas figurer sur la liste fédérale des modèles admissibles.'); }
+  if (answers.statut === 'proprietaire_immeuble') f.alertes.push('Propriétaire d’un immeuble : une remise par ménage. Les règles pour les immeubles locatifs restent à préciser.');
+  return f;
 }
 
 // ═══ NAVIGATION ═══
@@ -1051,6 +1220,7 @@ function nextStep() {
   document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
   currentStep++;
   document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+  if (currentStep === 10) fedPrepare();
 
   updateProgress();
   updateNavButtons();
@@ -1199,7 +1369,8 @@ function doCalculation() {
     lavalMax: lavalInfo ? (HYP.lavalMazout[answers.propriete] || 1400) : 0,
     mazout: chauffage === 'mazout', model: sel,
     capacite8: sel ? Math.round(sel.base / 120 * 1000 / 100) * 100 : null,
-    federalMontant: 0, lavalMontant: 0, bonusMultiUnit: 0
+    federalMontant: 0, lavalMontant: 0, bonusMultiUnit: 0,
+    fed: calculFederal(sel)
   };
 }
 
@@ -1287,7 +1458,7 @@ function showResult() {
     if (totalLabel) totalLabel.textContent = '💰 Fourchette LogisVert';
     document.getElementById('totalAmount').textContent = r.range ? fmtPlage(r.range.min, r.range.max) : 'À évaluer';
     totalSub.innerHTML = (r.range ? `Pour une thermopompe d’environ ${fmtBtu(r.btu)} BTU, selon les modèles du catalogue. ` : 'Le montant sera évalué selon l’équipement choisi. ')
-      + '<a href="#cv26Lookup" style="color:inherit;text-decoration:underline;font-weight:700">Choisissez votre modèle pour obtenir le montant exact ↑</a>';
+      + '<a href="#cv26Lookup" style="color:inherit;text-decoration:underline;font-weight:700">Choisissez votre modèle pour obtenir son montant ↑</a>';
   }
 
   // Remplir breakdown
@@ -1337,14 +1508,24 @@ function showResult() {
     `;
   }
 
-  breakdown.innerHTML += `
-      <div class="breakdown-item">
+  {
+    const f = r.fed || {};
+    const M = formatMoney;
+    let montant;
+    if (f.statut === 'deja') montant = 'Non admissible : une seule remise par ménage';
+    else if (f.palier === '2000') montant = M(f.min) + ' estimé · non inclus au total';
+    else if (f.palier === 'jusqu_10000') montant = 'Jusqu’à ' + M(f.max) + ' · selon revenu et coût · non inclus au total';
+    else montant = M(f.min) + ' à ' + M(f.max) + ' · selon votre revenu · non inclus au total';
+    const alertes = (f.alertes || []).map(a => `<div class="fed-alerte">⚠️ ${a}</div>`).join('');
+    breakdown.innerHTML += `
+      <div class="breakdown-item${f.statut === 'risque' ? ' fed-risque' : ''}">
         <div class="breakdown-icon">🇨🇦</div>
-        <div class="breakdown-name">Programme fédéral de rabais pour thermopompes</div>
-        <div class="breakdown-amount">Annoncé · non inclus</div>
-        <div class="breakdown-note">Annoncé le 8 octobre 2026, portail prévu dès janvier 2027, approbation annoncée en 24 h.</div>
+        <div class="breakdown-name">Remise fédérale pour thermopompes (programme national)</div>
+        <div class="breakdown-amount">${montant}</div>
+        <div class="breakdown-note">Installations admissibles depuis le ${FED.debut} : vous pouvez faire les travaux maintenant et réclamer au portail, prévu au début de 2027, avec vos reçus (dans les 6 mois). Exige un modèle de la liste officielle (numéro AHRI), installé par un entrepreneur, qui chauffe toute la maison. Le cumul avec LogisVert reste à confirmer dans les règles finales.${alertes}</div>
       </div>
     `;
+  }
 
   if (r.mazout) {
     breakdown.innerHTML += `
@@ -1408,7 +1589,8 @@ function ouvrirEtudeCalor() {
     propriete: answers.propriete, superficie: answers.superficie, btu: String(answers.btuEstime || r.btu || ''),
     conso: answers.conso, type_tp: answers.type_tp, amperage: answers.amperage, horizon: answers.horizon,
     model: m ? { brand: m.brand, out: m.out, inside: m.inside, furnace: m.furnace, ahri: m.ahri, energy: m.energy, btu: m.btu, base: m.base, multi: m.multi, cold: m.cold } : null,
-    lv: r.range || null, source: 'calculateur', date: new Date().toISOString()
+    lv: r.range || null, fed: r.fed ? { palier: r.fed.palier, statut: r.fed.statut, min: r.fed.min, max: r.fed.max } : null,
+    source: 'calculateur', date: new Date().toISOString()
   };
   try { sessionStorage.setItem('comfortium_etude_ctx', JSON.stringify(ctx)); } catch (e) {}
   try { if (typeof gtag === 'function') gtag('event', 'calculator_to_calor_etude'); } catch (e) {}

@@ -70,7 +70,9 @@
       '.cc-opt{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #e6e3da;padding:12px 0 2px}' +
       '.cc-opt input{margin-top:4px;width:17px;height:17px;accent-color:#263e36;flex-shrink:0}' +
       '.cc-opt strong{display:block;color:#1f3029;font-size:13.5px}.cc-opt span{display:block;font-size:12.5px;color:#5a655e}' +
-      '@media(max-width:600px){.cc-box{left:10px;right:10px;bottom:10px;width:auto;padding:18px 16px 14px}body.cc-open #chatBubble{display:none!important}}';
+      '@media(max-width:600px){.cc-box{left:8px;right:8px;bottom:8px;width:auto;max-height:70vh;padding:12px 14px 10px;border-radius:12px;font-size:12.5px;line-height:1.45}'+
+      '.cc-box h2{font-size:15.5px;margin:0 0 4px}.cc-box p{margin:0 0 6px}.cc-actions{flex-wrap:nowrap;gap:6px;margin-top:8px}'+
+      '.cc-btn{flex:1 1 0;min-height:40px;padding:8px 6px;font-size:12px}.cc-opt{padding:8px 0 0}body.cc-open #chatBubble{display:none!important}}';
     document.head.appendChild(st);
   }
   function render() {

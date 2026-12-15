@@ -2,7 +2,7 @@
    Parcours guidé, une question par écran, tuiles à toucher : maison → bâtiment → système → énergie → (mazout) →
    électricité → consommation → projet → coordonnées → code → résultat et rapport PDF.
    Calcul déterministe (sans IA) : estimation centrale ±15 %, travaux connexes déduits des réponses.
-   L'investissement vient des fourchettes publiques (prix-depart.js) : prix de vente indicatifs seulement, jamais les coûts.
+   Aucun prix n'est affiché publiquement : l'investissement est établi à la visite.
    Le rapport et l'envoi du prospect à HubSpot ne sont débloqués qu'après la vérification du code. */
 (function () {
   'use strict';
@@ -70,7 +70,7 @@
       live: 'ÉCONOMIE ESTIMÉE', liveChoose: 'Choisissez une solution', tagBills: 'vos factures', tagEst: 'se précise', perYear: ' / an',
       done: 'Votre étude est prête', ecoTitle: function (v) { return 'Économie estimée de ' + v + ' par année'; }, range: function (a, b) { return 'Fourchette réaliste : ' + a + ' à ' + b + ' par année.'; },
       baseBills: 'Calculée avec vos factures.', baseHouse: 'Estimée à partir de votre maison : vos factures la rendraient plus précise.',
-      curCost: 'Chauffage actuel', newCost: function (n) { return 'Avec ' + n; }, subv: 'Subventions possibles', invest: 'Investissement typique', investV: 'Selon votre soumission', lvRow: 'LogisVert estimé', net: 'Après LogisVert' , netLaval: 'Après LogisVert et aide de Laval', netLavalSeul: 'Après l’aide de Laval', payback: 'Retour sur l’investissement', years: function (n) { return '≈ ' + n + (parseFloat(String(n).replace(',', '.')) < 2 ? ' an' : ' ans'); }, fromP: function (m) { return 'À partir de ' + m + ' avant taxes'; }, rangeP: function (a, b) { return a + ' à ' + b; }, entreeP: function (m) { return 'Entrée électrique 200 A en sus si requise (≈ ' + m + ')'; }, aideRow: 'Subventions estimées (hors fédéral)', investNote: 'Fourchette indicative, installation comprise, avant taxes. Le prix exact est confirmé à la visite. La remise fédérale (jusqu’à 10 000 $) n’est pas déduite : son cumul avec LogisVert reste à confirmer.',
+      curCost: 'Chauffage actuel', newCost: function (n) { return 'Avec ' + n; }, subv: 'Subventions possibles', invest: 'Investissement', investV: 'Établi à la visite, sans engagement', lvRow: 'LogisVert estimé', net: 'Après LogisVert' , netLaval: 'Après LogisVert et aide de Laval', netLavalSeul: 'Après l’aide de Laval', payback: 'Retour sur l’investissement', years: function (n) { return '≈ ' + n + (parseFloat(String(n).replace(',', '.')) < 2 ? ' an' : ' ans'); }, fromP: function (m) { return 'À partir de ' + m + ' avant taxes'; }, rangeP: function (a, b) { return a + ' à ' + b; }, entreeP: function (m) { return 'Entrée électrique 200 A en sus si requise (≈ ' + m + ')'; }, aideRow: 'Subventions estimées (hors fédéral)', investNote: 'Fourchette indicative, installation comprise, avant taxes. Le prix exact est confirmé à la visite. La remise fédérale (jusqu’à 10 000 $) n’est pas déduite : son cumul avec LogisVert reste à confirmer.',
       noSaving: 'Pas d’économie d’énergie notable avec cette solution : le remplacement se justifie surtout par l’âge de l’appareil ou le confort.',
       notComputed: 'Pour le gaz, le propane ou le bois, les économies sont évaluées lors de la visite.',
       works: 'Travaux à prévoir d’après vos réponses', disclaimer: 'Estimation non contractuelle. Le prix final est établi par une soumission après la visite.',
@@ -118,7 +118,7 @@
       live: 'ESTIMATED SAVINGS', liveChoose: 'Choose a solution', tagBills: 'your bills', tagEst: 'getting sharper', perYear: ' / yr',
       done: 'Your study is ready', ecoTitle: function (v) { return 'Estimated savings of ' + v + ' per year'; }, range: function (a, b) { return 'Realistic range: ' + a + ' to ' + b + ' per year.'; },
       baseBills: 'Calculated from your bills.', baseHouse: 'Estimated from your house: your bills would make it more precise.',
-      curCost: 'Current heating', newCost: function (n) { return 'With ' + n; }, subv: 'Possible rebates', invest: 'Typical investment', investV: 'Per your quote', lvRow: 'Estimated LogisVert', net: 'After LogisVert', netLaval: 'After LogisVert and Laval aid', netLavalSeul: 'After Laval aid', payback: 'Payback', years: function (n) { return '≈ ' + n + (parseFloat(n) === 1 ? ' year' : ' years'); }, fromP: function (m) { return 'From ' + m + ' before tax'; }, rangeP: function (a, b) { return a + ' to ' + b; }, entreeP: function (m) { return '200 A electrical service extra if required (≈ ' + m + ')'; }, aideRow: 'Estimated rebates (excl. federal)', investNote: 'Indicative range, installation included, before tax. The exact price is confirmed at the visit. The federal rebate (up to $10,000) is not deducted: stacking with LogisVert is still to be confirmed.',
+      curCost: 'Current heating', newCost: function (n) { return 'With ' + n; }, subv: 'Possible rebates', invest: 'Investment', investV: 'Set at the visit, no obligation', lvRow: 'Estimated LogisVert', net: 'After LogisVert', netLaval: 'After LogisVert and Laval aid', netLavalSeul: 'After Laval aid', payback: 'Payback', years: function (n) { return '≈ ' + n + (parseFloat(n) === 1 ? ' year' : ' years'); }, fromP: function (m) { return 'From ' + m + ' before tax'; }, rangeP: function (a, b) { return a + ' to ' + b; }, entreeP: function (m) { return '200 A electrical service extra if required (≈ ' + m + ')'; }, aideRow: 'Estimated rebates (excl. federal)', investNote: 'Indicative range, installation included, before tax. The exact price is confirmed at the visit. The federal rebate (up to $10,000) is not deducted: stacking with LogisVert is still to be confirmed.',
       noSaving: 'No notable energy savings with this solution: replacement is mainly justified by the unit’s age or comfort.',
       notComputed: 'For gas, propane or wood, savings are assessed during the visit.',
       works: 'Work to plan for, based on your answers', disclaimer: 'Non-binding estimate. The final price is set by a quote after the visit.',
@@ -247,31 +247,6 @@
     var cp = String(a.cp || '').toUpperCase().replace(/\s/g, '');
     out.laval = maz && cp.indexOf('H7') === 0 && a.prop !== 'commerce' ? (H.lavalMazout[a.prop] || 1400) : 0;
     return out;
-  }
-  // Investissement : prix de départ publics (prix de vente), subventions déduites de façon prudente.
-  function invest(r, a) {
-    var P = window.COMFORTIUM_PRIX; if (!P || !r || !r.sol) return null;
-    var maz = a.energie === 'mazout' || a.energie === 'bienergie', f = null;
-    if (r.sol === 'murale') f = P.murale;
-    else if (r.sol === 'multizone') f = P.multizone;
-    else if (r.sol === 'centrale') f = maz && a.syst === 'air' ? P.mazoutAir : P.centrale;
-    else if (r.sol === 'chaudiereElec') f = P.chaudiere;
-    else if (r.sol === 'fournaiseElec') f = P.fournaise;
-    if (!f) return null;
-    var x = { min: f.min, max: f.max };
-    var aide = (r.lv ? r.lv.min : 0) + (r.laval || 0), mid = (x.min + x.max) / 2;
-    x.aide = aide; x.netMin = Math.max(0, x.min - aide); x.netMax = Math.max(0, x.max - aide);
-    x.retour = r.eco && r.eco >= 100 ? Math.max(0.5, Math.round(Math.max(0, mid - aide) / r.eco * 2) / 2) : null;
-    return x;
-  }
-  function investRows(r, a, lg) {
-    var t = T[lg === 'en' ? 'en' : 'fr'] || tx(), x = invest(r, a); if (!x) return [];
-    var M = function (n) { return money(n, lg); }, rows = [];
-    if (x.aide > 0) rows.push([t.aideRow, '≈ ' + M(arr(x.aide, 50))]);
-    rows.push([t.invest, t.rangeP(M(x.min), M(x.max))]);
-    if (x.aide > 0) rows.push([r.laval && r.lv ? t.netLaval : r.laval ? t.netLavalSeul : t.net, t.rangeP(M(arr(x.netMin, 100)), M(arr(x.netMax, 100)))]);
-    if (x.retour) rows.push([t.payback, t.years(String(x.retour).replace('.', lg === 'en' ? '.' : ','))]);
-    return rows;
   }
   // Remise fédérale : palier venant du calculateur (jamais le revenu), sinon règle générale.
   function fedTexte(a, en) {
@@ -414,10 +389,7 @@
     if (r.eco != null) h += row(t.curCost, money(arr(r.avant)) + t.perYear) + row(t.newCost(t.solNom[r.sol]), money(arr(r.apres)) + t.perYear);
     var sv = subvList(r, a, L()); if (sv.length) h += row(t.subv, sv.join(' · '));
     if (r.lv) h += row(t.lvRow, r.lv.exact ? money(r.lv.min) : money(r.lv.min) + (L() === 'en' ? ' to ' : ' à ') + money(r.lv.max));
-    var ir = investRows(r, a, L());
-    if (ir.length) ir.forEach(function (x) { h += x[0] ? row(x[0], x[1]) : '<div class="et-row"><span></span><b>' + esc(x[1]) + '</b></div>'; }); else h += row(t.invest, t.investV);
-    h += '</div>';
-    if (ir.length) h += '<p class="et-help">' + esc(t.investNote) + '</p>';
+    h += row(t.invest, t.investV) + '</div>';
     var w = travaux(a); if (w.length) h += '<p class="et-lbl">' + esc(t.works) + '</p><div class="et-chips">' + w.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
     h += '<p class="et-help">' + esc(t.disclaimer) + '</p>';
     h += '<button type="button" class="chat-submit-btn et-primary" data-et="pdf" id="et_pdf">' + esc(S.pdfDone ? t.downloaded : t.download) + '</button>';
@@ -538,7 +510,7 @@
       conversion_stage: 'estimate_completed', contact_method_preference: 'phone',
       hvac_system_type: systeme[a.energie] || '', property_type: propriete[a.prop] || '', request_type: projet[a.solution] || '',
       subsidy_eligible: (S.result && (S.result.lv || S.result.laval)) ? 'true' : 'false',
-      notes_hvac: 'Code postal : ' + String(a.cp || '').toUpperCase() + ' · ' + resume() + (function () { var ir = investRows(r, a, 'fr'); return ir.length ? ' · ' + ir.map(function (x) { return (x[0] ? x[0] + ' : ' : '') + x[1]; }).join(' · ') : ''; })() + (a.fed && a.fed.palier ? ' · Remise fédérale estimée : ' + ({ '2000': '2 000 $', jusqu_10000: 'jusqu’à 10 000 $', '2000_a_10000': '2 000 à 10 000 $', non_admissible: 'non admissible' }[a.fed.palier] || a.fed.palier) + (a.fed.statut === 'risque' ? ' (à vérifier)' : '') : '')
+      notes_hvac: 'Code postal : ' + String(a.cp || '').toUpperCase() + ' · ' + resume() + (a.fed && a.fed.palier ? ' · Remise fédérale estimée : ' + ({ '2000': '2 000 $', jusqu_10000: 'jusqu’à 10 000 $', '2000_a_10000': '2 000 à 10 000 $', non_admissible: 'non admissible' }[a.fed.palier] || a.fed.palier) + (a.fed.statut === 'risque' ? ' (à vérifier)' : '') : '')
     };
     fetch('/.netlify/functions/hubspot-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .catch(function (e) { console.error('HubSpot', e); });
@@ -658,12 +630,6 @@
     if (a.prop === 'commerce') puce(en ? 'Hydro-Québec Solutions efficaces program for businesses: financial assistance assessed for your building during the visit.' : 'Programme Solutions efficaces d’Hydro-Québec pour les entreprises : aide financière évaluée pour votre bâtiment lors de la visite.');
     if (!r.lv && !r.laval && a.prop !== 'commerce' && subvList(r, a, lg).length === 0) para(en ? 'The solution chosen does not qualify for heat pump rebates. We will review other options with you during the visit.' : 'La solution choisie n’est pas admissible aux subventions pour thermopompes. Nous verrons les autres options avec vous lors de la visite.', 9.3, GRIS);
     y += 3;
-    var irp = investRows(r, a, lg);
-    if (irp.length) {
-      section(en ? 'Investment and payback' : 'Investissement et retour');
-      irp.forEach(function (x) { puce(x[0] ? x[0] + ' : ' + x[1] : x[1]); });
-      para(T[en ? 'en' : 'fr'].investNote, 7.8, GRIS); y += 3;
-    }
     section(en ? 'How Comfortium takes care of it' : 'Comment Comfortium s’en occupe');
     [en ? 'Home assessment visit, without obligation: needs, sizing, electrical service.' : 'Visite d’évaluation à domicile, sans engagement : besoins, dimensionnement, entrée électrique.',
       en ? 'Detailed quote: eligible equipment, related work and coordination of the trades.' : 'Soumission détaillée : équipement admissible, travaux connexes et coordination des corps de métier.',

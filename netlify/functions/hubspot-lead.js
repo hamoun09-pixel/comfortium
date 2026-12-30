@@ -142,6 +142,9 @@ async function upsertWithFallback(email, properties, createOnly, token) {
 
 // === NOTIFICATION PAR COURRIEL (Resend) ===
 // Envoyée à chaque lead, même si HubSpot échoue. Destinataire : LEAD_NOTIFY_EMAIL (sinon info@comfortium.ca).
+// Une demande que le CRM n'a pas acceptée ne doit jamais se perdre en silence.
+const crmEchec = (crm) => /^ÉCHEC/.test(crm || "");
+
 async function notifyLead(properties, hubspot, telegram, crm) {
   const key = process.env.RESEND_API_KEY, from = process.env.VERIFICATION_FROM_EMAIL;
   if (!key || !from) return;
@@ -161,13 +164,13 @@ async function notifyLead(properties, hubspot, telegram, crm) {
     "",
     "HubSpot : " + hubspot,
     "Telegram : " + (telegram || "—"),
-    "CRM Comfortium : " + (crm || "—"),
+    "CRM Comfortium : " + (crm || "—") + (crmEchec(crm) ? " — PAS ENTRÉE dans le CRM : à saisir à la main (+ Dossier)" : ""),
   ];
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to, subject: "Nouveau lead — " + name, text: lines.join("\n"), reply_to: properties.email || undefined }),
+      body: JSON.stringify({ from, to, subject: (crmEchec(crm) ? "⚠ PAS DANS LE CRM — " : "") + "Nouveau lead — " + name, text: lines.join("\n"), reply_to: properties.email || undefined }),
     });
     if (!r.ok) console.error("Notification Resend", r.status, (await r.text()).slice(0, 300));
   } catch (e) {
@@ -177,7 +180,7 @@ async function notifyLead(properties, hubspot, telegram, crm) {
 
 // === NOTIFICATION TELEGRAM (facultative) ===
 // Actif seulement si TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID sont définis dans Netlify.
-async function notifyTelegram(properties, hubspot) {
+async function notifyTelegram(properties, hubspot, crm) {
   const token = (process.env.TELEGRAM_BOT_TOKEN || "").trim(), chat = (process.env.TELEGRAM_CHAT_ID || "").trim();
   if (!token || !chat) return "non configuré (" + (!token ? "TELEGRAM_BOT_TOKEN manquant" : "TELEGRAM_CHAT_ID manquant") + ")";
   // Loi 25 : aucune coordonnée (nom de famille, téléphone, courriel) dans Telegram, serveurs hors Québec.
@@ -187,6 +190,7 @@ async function notifyTelegram(properties, hubspot) {
     "🔔 Nouveau lead — " + prenom + (properties.city ? " · " + properties.city : ""),
     projet ? "🏠 " + projet : "",
     "HubSpot : " + hubspot,
+    crmEchec(crm) ? "⚠ CRM : demande PAS entrée (" + crm + "), à saisir à la main" : "",
     "Coordonnées : voir HubSpot ou le courriel d’alerte.",
   ].filter(Boolean).join("\n");
   try {
@@ -318,7 +322,7 @@ exports.handler = async (event) => {
     const ok = r.res.ok && r.res.data && r.res.data.id;
     console.log("CRM RESPONSE (" + r.action + ", " + r.level + "):", r.res.status, ok ? r.res.data.id : JSON.stringify(r.res.data).slice(0, 600));
     const hsStatus = ok ? (r.action === "created" ? "contact créé" : "contact mis à jour") + (r.level !== "complet" ? " (champs de base seulement : " + r.level + ")" : "") : "ÉCHEC " + r.res.status + " — lead à saisir à la main";
-    const tg = await notifyTelegram(properties, hsStatus);
+    const tg = await notifyTelegram(properties, hsStatus, crm);
     await notifyLead(properties, hsStatus, tg, crm);
     if (!ok) {
       return jsonResponse(r.res.ok ? 502 : r.res.status, { error: "HubSpot " + r.action + " failed", details: r.res.data }, corsHeaders);
@@ -327,7 +331,7 @@ exports.handler = async (event) => {
   } catch (err) {
     console.error("Unexpected CRM error:", err);
     const crm = await crmEnvoi;
-    const tg = await notifyTelegram(properties, "ÉCHEC (" + err.message + ")");
+    const tg = await notifyTelegram(properties, "ÉCHEC (" + err.message + ")", crm);
     await notifyLead(properties, "ÉCHEC (" + err.message + ") — lead à saisir à la main", tg, crm);
     return jsonResponse(500, {
       error: "Internal server error",

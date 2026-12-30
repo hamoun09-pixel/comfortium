@@ -142,7 +142,7 @@ async function upsertWithFallback(email, properties, createOnly, token) {
 
 // === NOTIFICATION PAR COURRIEL (Resend) ===
 // Envoyée à chaque lead, même si HubSpot échoue. Destinataire : LEAD_NOTIFY_EMAIL (sinon info@comfortium.ca).
-async function notifyLead(properties, hubspot, telegram) {
+async function notifyLead(properties, hubspot, telegram, crm) {
   const key = process.env.RESEND_API_KEY, from = process.env.VERIFICATION_FROM_EMAIL;
   if (!key || !from) return;
   const to = (process.env.LEAD_NOTIFY_EMAIL || "info@comfortium.ca").split(",").map((x) => x.trim()).filter(Boolean);
@@ -161,6 +161,7 @@ async function notifyLead(properties, hubspot, telegram) {
     "",
     "HubSpot : " + hubspot,
     "Telegram : " + (telegram || "—"),
+    "CRM Comfortium : " + (crm || "—"),
   ];
   try {
     const r = await fetch("https://api.resend.com/emails", {
@@ -206,6 +207,34 @@ async function notifyTelegram(properties, hubspot) {
 }
 
 // === NETLIFY FUNCTION HANDLER ===
+
+// === ENVOI AU CRM COMFORTIUM (double écriture pendant la transition) ===
+// Actif seulement si CRM_URL et CRM_SECRET sont définis dans Netlify. Sinon, rien ne change.
+// N'empêche jamais l'envoi à HubSpot ni les notifications, même si le CRM ne répond pas.
+async function envoyerAuCRM(data) {
+  const url = (process.env.CRM_URL || "").trim(), secret = (process.env.CRM_SECRET || "").trim();
+  if (!url || !secret) return "non configuré";
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const corps = { ...data };
+    delete corps.website;
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-crm-secret": secret },
+      body: JSON.stringify(corps),
+      signal: ctrl.signal,
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { console.error("CRM", r.status, j.erreur || ""); return "ÉCHEC " + r.status; }
+    return j.deja_recue ? "déjà reçue" : j.nouveau_contact ? "nouveau contact" : "ajoutée au contact existant";
+  } catch (e) {
+    console.error("CRM", e.name === "AbortError" ? "délai dépassé" : e.message);
+    return "ÉCHEC (" + (e.name === "AbortError" ? "délai dépassé" : "réseau") + ")";
+  } finally {
+    clearTimeout(t);
+  }
+}
 
 exports.handler = async (event) => {
   const origin = event.headers.origin || event.headers.Origin || "";
@@ -280,21 +309,26 @@ exports.handler = async (event) => {
 
   console.log("CRM PAYLOAD:", JSON.stringify(maskForLog(properties), null, 2));
 
+  // Le CRM reçoit la demande en parallèle de HubSpot (même contenu que le formulaire).
+  const crmEnvoi = envoyerAuCRM(data);
+
   try {
     const r = await upsertWithFallback(email, properties, createOnlyProperties, token);
+    const crm = await crmEnvoi;
     const ok = r.res.ok && r.res.data && r.res.data.id;
     console.log("CRM RESPONSE (" + r.action + ", " + r.level + "):", r.res.status, ok ? r.res.data.id : JSON.stringify(r.res.data).slice(0, 600));
     const hsStatus = ok ? (r.action === "created" ? "contact créé" : "contact mis à jour") + (r.level !== "complet" ? " (champs de base seulement : " + r.level + ")" : "") : "ÉCHEC " + r.res.status + " — lead à saisir à la main";
     const tg = await notifyTelegram(properties, hsStatus);
-    await notifyLead(properties, hsStatus, tg);
+    await notifyLead(properties, hsStatus, tg, crm);
     if (!ok) {
       return jsonResponse(r.res.ok ? 502 : r.res.status, { error: "HubSpot " + r.action + " failed", details: r.res.data }, corsHeaders);
     }
     return jsonResponse(200, { success: true, action: r.action, level: r.level, contactId: r.res.data.id }, corsHeaders);
   } catch (err) {
     console.error("Unexpected CRM error:", err);
+    const crm = await crmEnvoi;
     const tg = await notifyTelegram(properties, "ÉCHEC (" + err.message + ")");
-    await notifyLead(properties, "ÉCHEC (" + err.message + ") — lead à saisir à la main", tg);
+    await notifyLead(properties, "ÉCHEC (" + err.message + ") — lead à saisir à la main", tg, crm);
     return jsonResponse(500, {
       error: "Internal server error",
       details: err.message,

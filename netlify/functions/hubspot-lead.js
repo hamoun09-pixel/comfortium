@@ -142,6 +142,14 @@ async function upsertWithFallback(email, properties, createOnly, token) {
 
 // === NOTIFICATION PAR COURRIEL (Resend) ===
 // Envoyée à chaque lead, même si HubSpot échoue. Destinataire : LEAD_NOTIFY_EMAIL (sinon info@comfortium.ca).
+// Valeurs du formulaire (codes anglais) écrites en français dans les alertes.
+const FR = {
+  oil: "Mazout", electric: "Électricité", gas: "Gaz", other: "Autre",
+  house: "Maison", condo: "Condo", duplex: "Plex", commercial: "Commerce",
+  conversion: "Conversion", wall: "Thermopompe murale", central: "Thermopompe centrale", furnace: "Fournaise", boiler: "Chaudière",
+};
+const projetFr = (p) => [p.request_type, p.hvac_system_type, p.property_type].filter(Boolean).map((v) => FR[v] || v).join(" · ");
+
 // Une demande que le CRM n'a pas acceptée ne doit jamais se perdre en silence.
 const crmEchec = (crm) => /^ÉCHEC/.test(crm || "");
 
@@ -158,7 +166,7 @@ async function notifyLead(properties, hubspot, telegram, crm) {
     "Téléphone : " + (properties.phone || "—"),
     "Ville : " + (properties.city || "—"),
     "Source : " + (properties.lead_source_utm || "—"),
-    "Projet : " + [properties.request_type, properties.hvac_system_type, properties.property_type].filter(Boolean).join(" · "),
+    "Projet : " + projetFr(properties),
     "",
     "Détails : " + (properties.notes_hvac || "—"),
     "",
@@ -185,19 +193,19 @@ async function notifyTelegram(properties, hubspot, crm) {
   if (!token || !chat) return "non configuré (" + (!token ? "TELEGRAM_BOT_TOKEN manquant" : "TELEGRAM_CHAT_ID manquant") + ")";
   // Loi 25 : aucune coordonnée (nom de famille, téléphone, courriel) dans Telegram, serveurs hors Québec.
   const prenom = properties.firstname || "client";
-  const projet = [properties.request_type, properties.hvac_system_type, properties.property_type].filter(Boolean).join(" · ");
+  const projet = projetFr(properties);
   const text = [
     "🔔 Nouveau lead — " + prenom + (properties.city ? " · " + properties.city : ""),
     projet ? "🏠 " + projet : "",
-    "HubSpot : " + hubspot,
     crmEchec(crm) ? "⚠ CRM : demande PAS entrée (" + crm + "), à saisir à la main" : "",
-    "Coordonnées : voir HubSpot ou le courriel d’alerte.",
+    "Coordonnées : voir le CRM ou le courriel d’alerte.",
   ].filter(Boolean).join("\n");
   try {
     const r = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true,
+        reply_markup: { inline_keyboard: [[{ text: "Ouvrir le CRM", url: "https://comfortium-crm.netlify.app/" }]] } }),
     });
     if (r.ok) return "envoyé";
     const body = (await r.text()).slice(0, 200);
